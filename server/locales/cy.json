@@ -459,9 +459,9 @@
       }
     },
     "throughSomeoneElse": {
-      "title": "Options for making arrangements through someone else",
-      "cannotContact": "If you cannot contact or do not want to contact the other parent directly, there are still ways to make child arrangements without going to court.",
-      "someoneElse": "With these options, someone else (such as a mediator or solicitor) can contact them for you.",
+      "title": "Opsiynau ar gyfer gwneud trefniadau drwy rywun arall",
+      "cannotContact": "Os na allwch gysylltu â'r rhiant arall yn uniongyrchol, neu os nad ydych am gysylltu â'r rhiant arall, mae ffyrdd o hyd i wneud trefniadau plentyn heb fynd i'r llys.",
+      "someoneElse": "Gyda'r opsiynau hyn, gall rhywun arall (fel cyfryngwr neu gyfreithiwr) gysylltu â nhw ar eich rhan.",
       "shuttleMediation": {
         "title": "Cyfryngu gwennol",
         "suitYou": "Gallai hyn fod yn addas i chi os: Nad ydych eisiau cael cyswllt uniongyrchol â'ch cyn-bartner.",
@@ -489,9 +489,9 @@
         "findOutlink": "<a href=\"https://www.gov.uk/looking-after-children-divorce/non-court-dispute-resolution\">Canfod mwy am ffyrdd eraill i gytuno heb fynd i'r llys</a>"
       },
       "courtOrder": {
-        "title": "Applying for a court order",
-        "rightOption": "Court is the right option for some families. There are different types of court orders you can apply for based on your situation.",
-        "exploreLink": "<a href=\"https://connected-services-prototype.apps.live.cloud-platform.service.justice.gov.uk/public-beta-4/court\">Explore: Applying for a court order</a>"
+        "title": "Gwneud cais am orchymyn llys",
+        "rightOption": "Llys yw'r opsiwn cywir ar gyfer rhai teuluoedd. Mae gwahanol fathau o orchmynion llys y gallwch wneud cais amdanynt yn seiliedig ar eich sefyllfa.",
+        "exploreLink": "Cam nesaf: <a href=\"https://www.gov.uk/looking-after-children-divorce/apply-for-court-order\">Gwneud cais am orchymyn llys</a>"
       },
       "helpAndSupport": {
         "title": "Cymorth a chefnogaeth",
@@ -531,7 +531,7 @@
         "title": "Gwneud trefniadau plant",
         "getHelp": "Efallai y byddwch yn dal i gael help i wneud trefniadau plant os na allwch gysylltu â'r rhiant arall neu os nad ydynt yn ymateb.",
         "example": "Er enghraifft, efallai y bydd cynghorydd cyfreithiol yn gallu cysylltu â'r rhiant arall ar eich rhan neu eich cynghori ynghylch beth i'w wneud nesaf.",
-        "findOutLink": "<a href=\"https://www.gov.uk/looking-after-children-divorce\">Gwybodaeth am wneud trefniadau plant</a>"
+        "findOutLink": "<a href=\"https://www.gov.uk/looking-after-children-divorce/non-court-dispute-resolution\">Gwybodaeth am wneud trefniadau plant</a>"
       },
       "getChildMaintenance": {
         "title": "Cael cynhaliaeth plant",
@@ -564,9 +564,9 @@
             "title": "Mathau o orchmynion llys",
             "table": {
               "headerRow": {
-                "needHelp": "If you need help with",
-                "courtOrder": "Court order",
-                "description": "What the court can decide"
+                "needHelp": "Os ydych chi angen cymorth gyda",
+                "courtOrder": "Gorchymyn llys",
+                "description": "Yr hyn y gall y llys ei benderfynu"
               },
               "rowOne": {
                 "needHelp": "Ble mae eich plentyn yn byw neu gyda phwy y mae'n treulio amser",
@@ -603,8 +603,8 @@
         "description": "Mae cymorth rhad ac am ddim a chyfrinachol ar gael i helpu chi a'ch teulu.",
         "table": {
           "headerRow": {
-            "name": "Organisation",
-            "description": "How they can help"
+            "name": "Sefydliad",
+            "description": "Sut y gallant helpu"
           },
           "rowOne": {
             "name": "<a class=\"govuk-link\" href=\"https://separatedparentingprogrammedirectory.org/\">Cyfeirlyfr o Raglenni Rhianta ar Wahân</a>",
@@ -624,13 +624,13 @@
           }
         }
       },
-      "backToTop": "<a href=\"#top\">Back to top</a>",
+      "backToTop": "<a href=\"#top\">Yn ôl i'r brig</a>",
       "relatedContent": {
         "title": "Cynnwys cysylltiedig",
         "content": {
           "proposeChildArrangementsPlan": "<a href=\"https://connected-services-prototype.apps.live.cloud-platform.service.justice.gov.uk/public-beta-4/no-contact-guidance#\">Cynnig cynllun trefniadau plant</a>",
           "makingChildArrangements": "<a href=\"https://www.gov.uk/looking-after-children-divorce\">Gwneud trefniadau plant os ydych yn ysgaru neu'n gwahanu</a>",
-          "courtOrder": "<a href=\"https://www.gov.uk/looking-after-children-divorce/apply-for-court-order\">Apply for a court order</a>",
+          "courtOrder": "<a href=\"https://www.gov.uk/looking-after-children-divorce/apply-for-court-order\">Gwneud cais am orchymyn llys</a>",
           "parentalRights": "<a href=\"https://www.gov.uk/parental-rights-responsibilities\">Hawliau a chyfrifoldebau rhieni</a>"
         }
       }

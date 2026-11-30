@@ -106,14 +106,15 @@ describe('No contact', () => {
       const response = await request(app).get(paths.THROUGH_SOMEONE_ELSE).expect(200);
       const dom = new JSDOM(response.text);
       const link = dom.window.document.querySelector(
-        'a[href="https://connected-services-prototype.apps.live.cloud-platform.service.justice.gov.uk/public-beta-4/court"]',
+        'a[href="https://www.gov.uk/looking-after-children-divorce/apply-for-court-order"]',
       );
 
       expect(response.text).toContain('Applying for a court order');
       expect(response.text).toContain(
         'Court is the right option for some families. There are different types of court orders you can apply for based on your situation.',
       );
-      expect(link).toHaveTextContent('Explore: Applying for a court order');
+      expect(response.text).toContain('Next step:');
+      expect(link).toHaveTextContent('Apply for a court order');
     });
 
     it('should display help and support list with services', async () => {
@@ -206,27 +207,33 @@ describe('No contact', () => {
       const dom = new JSDOM(response.text);
       const mainContent = dom.window.document.querySelector('#main-content');
 
-      expect(dom.window.document.querySelector('h1')).toHaveTextContent(pageHeading);
-      expect(mainContent).toHaveTextContent(
-        'If you cannot contact the other parent directly, there are still ways to make child arrangements without going to court.',
+      const courtOrderLink = dom.window.document.querySelector(
+        'a[href="https://www.gov.uk/looking-after-children-divorce/apply-for-court-order"]',
       );
-      expect(mainContent).toHaveTextContent('Shuttle mediation');
-      expect(mainContent).toHaveTextContent('Family Mediation Voucher Scheme');
-      expect(mainContent).toHaveTextContent('Find out more about mediation');
-      expect(mainContent).toHaveTextContent('Family solicitor negotiation');
-      expect(mainContent).toHaveTextContent('Find a legal adviser from the Law Society');
-      expect(mainContent).toHaveTextContent('Collaborative law');
-      expect(mainContent).toHaveTextContent('Find out more about collaborative law from Resolution');
-      expect(mainContent).toHaveTextContent('Other ways to agree without going to court');
-      expect(mainContent).toHaveTextContent(
-        'There are other ways to help you make child arrangements outside of court.',
+
+      expect(dom.window.document.querySelector('h1')).toHaveTextContent(
+        'Opsiynau ar gyfer gwneud trefniadau drwy rywun arall',
       );
-      expect(mainContent).toHaveTextContent('Find out more about other ways to agree without going to court');
-      expect(mainContent).toHaveTextContent('Help and support');
       expect(mainContent).toHaveTextContent(
-        'Find a law professional - including collaborative practitioners - committed to a non-confrontational approach to help you resolve your family issue.',
+        "Os na allwch gysylltu â'r rhiant arall yn uniongyrchol, neu os nad ydych am gysylltu â'r rhiant arall, mae ffyrdd o hyd i wneud trefniadau plentyn heb fynd i'r llys.",
       );
-      expect(mainContent).toHaveTextContent('Making child arrangements if you divorce or separate');
+      expect(mainContent).toHaveTextContent(
+        "Gyda'r opsiynau hyn, gall rhywun arall (fel cyfryngwr neu gyfreithiwr) gysylltu â nhw ar eich rhan.",
+      );
+      expect(mainContent).toHaveTextContent('Cyfryngu gwennol');
+      expect(mainContent).toHaveTextContent('Cynllun Talebau Cyfryngu Teuluol');
+      expect(mainContent).toHaveTextContent('Rhagor o wybodaeth am gyfryngu');
+      expect(mainContent).toHaveTextContent('Negodi gyda chyfreithiwr teulu');
+      expect(mainContent).toHaveTextContent('Cyfraith gydweithredol');
+      expect(mainContent).toHaveTextContent("Ffyrdd eraill i gytuno heb fynd i'r llys");
+      expect(mainContent).toHaveTextContent('Gwneud cais am orchymyn llys');
+      expect(mainContent).toHaveTextContent('Cam nesaf:');
+      expect(courtOrderLink).toHaveTextContent('Gwneud cais am orchymyn llys');
+      expect(mainContent).toHaveTextContent('Cymorth a chefnogaeth');
+      expect(dom.window.document.querySelector('.govuk-grid-column-one-third')).toHaveTextContent(
+        'Cynnwys cysylltiedig',
+      );
+      expect(mainContent).toHaveTextContent("Gwneud trefniadau plant os ydych yn ysgaru neu'n gwahanu");
       expect(dom.window.document.querySelector('#print-this-page-button')).toHaveTextContent('Argraffu’r dudalen hon');
       expect(dom.window.document.querySelector('.govuk-back-link')).toHaveTextContent('Yn ol');
       expect(dom.window.document.querySelector('title')).toHaveTextContent(
