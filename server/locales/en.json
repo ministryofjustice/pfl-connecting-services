@@ -491,7 +491,7 @@
       "courtOrder": {
         "title": "Applying for a court order",
         "rightOption": "Court is the right option for some families. There are different types of court orders you can apply for based on your situation.",
-        "exploreLink": "<a href=\"https://connected-services-prototype.apps.live.cloud-platform.service.justice.gov.uk/public-beta-4/court\">Explore: Applying for a court order</a>"
+        "exploreLink": "Next step: <a href=\"https://www.gov.uk/looking-after-children-divorce/apply-for-court-order\">Apply for a court order</a>"
       },
       "helpAndSupport": {
         "title": "Help and support",
@@ -531,7 +531,7 @@
         "title": "Make child arrangements",
         "getHelp": "You may still be able to get help making child arrangements if you cannot contact the other parent or they do not respond.",
         "example": "For example, a legal adviser may be able to contact the other parent on your behalf or advise you about what to do next.",
-        "findOutLink": "<a href=\"https://www.gov.uk/looking-after-children-divorce\">Find out about making child arrangements</a>"
+        "findOutLink": "<a href=\"https://www.gov.uk/looking-after-children-divorce/non-court-dispute-resolution\">Find out about making child arrangements</a>"
       },
       "getChildMaintenance": {
         "title": "Get child maintenance",
