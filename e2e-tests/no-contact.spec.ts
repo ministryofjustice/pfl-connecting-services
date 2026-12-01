@@ -78,9 +78,10 @@ test.describe('Through someone else page', () => {
     ).toHaveAttribute('href', 'https://www.gov.uk/looking-after-children-divorce/non-court-dispute-resolution');
 
     await expect(page.getByRole('heading', { level: 2, name: 'Applying for a court order' })).toBeVisible();
-    await expect(page.getByRole('link', { name: 'Explore: Applying for a court order' })).toHaveAttribute(
+    await expect(page.locator('#main-content')).toContainText('Next step:');
+    await expect(page.getByRole('link', { name: 'Apply for a court order' })).toHaveAttribute(
       'href',
-      'https://connected-services-prototype.apps.live.cloud-platform.service.justice.gov.uk/public-beta-4/court',
+      'https://www.gov.uk/looking-after-children-divorce/apply-for-court-order',
     );
   });
 

@@ -50,7 +50,10 @@ test.describe('No contact page', () => {
     );
 
     const link = page.getByRole('link', { name: 'Find out about making child arrangements' });
-    await expect(link).toHaveAttribute('href', 'https://www.gov.uk/looking-after-children-divorce');
+    await expect(link).toHaveAttribute(
+      'href',
+      'https://www.gov.uk/looking-after-children-divorce/non-court-dispute-resolution',
+    );
   });
 
   test('should display get child maintenance section with the correct link', async ({ page }) => {
