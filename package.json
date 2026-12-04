@@ -55,12 +55,13 @@
     "glob": "^14.0.7",
     "joi": "^18.3.1",
     "js-yaml": "^4.1.2",
-    "minimatch": "^11.0.4",
+    "minimatch": "^11.0.10",
     "picomatch": "npm:@ryotsu/picomatch@4.0.7-a",
     "proxy-addr": "^2.0.8",
     "qs": "^6.17.0",
     "rimraf": "^6.1.4",
     "source-map-js": "^1.2.2",
+    "ws": "^8.23.1",
     "nodemon": {
       "chokidar": "4.0.3"
     },
@@ -68,7 +69,7 @@
       "chokidar": "4.0.3"
     },
     "eslint": {
-      "minimatch": "^11.0.4"
+      "minimatch": "^11.0.10"
     },
     "eslint-plugin-import": {
       "minimatch": "^3.1.5"
