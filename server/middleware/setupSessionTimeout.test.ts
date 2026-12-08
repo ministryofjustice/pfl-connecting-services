@@ -90,6 +90,21 @@ describe('setupSessionTimeout', () => {
     expect(response.locals.sessionTimeoutMs).toBeUndefined();
   });
 
+  it('should allow an outcome page without a journey session', () => {
+    const request = {
+      path: paths.MEDIATION,
+      originalUrl: paths.MEDIATION,
+      method: 'GET',
+      session: { completedSteps: [], pageHistory: [] },
+    } as unknown as Request;
+    const response = createMockResponse();
+
+    const next = runMiddleware(request, response);
+
+    expect(next).toHaveBeenCalled();
+    expect(response.render).not.toHaveBeenCalled();
+  });
+
   it('should allow access to the start page without a session', () => {
     const request = {
       path: paths.START,

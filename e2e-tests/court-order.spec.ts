@@ -196,10 +196,14 @@ test.describe('should display explore court order through different journey flow
 });
 
 test.describe('Court Order, Conditional Warning messages', () => {
-  test('should not display warning text when accessed directly', async ({ page }) => {
+  test('should display warning text when accessed directly', async ({ page }) => {
     await page.goto('/court-order');
 
-    await expect(page.locator('.govuk-warning-text')).not.toBeVisible();
+    await expect(page.locator('h1')).toHaveText('Explore: Applying for a court order');
+    await expect(page.locator('.govuk-warning-text')).toBeVisible();
+    await expect(page.locator('.govuk-warning-text')).toContainText(
+      'You do not have to go to a MIAM if you can show there is a risk:',
+    );
   });
 
   test('should display warning text on explore a court order, when user selected "Yes" for domestic abuse', async ({
