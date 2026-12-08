@@ -2,8 +2,28 @@
 {% from "govuk/components/back-link/macro.njk" import govukBackLink %}
 {% from "govuk/components/phase-banner/macro.njk" import govukPhaseBanner %}
 {% from "govuk/components/service-navigation/macro.njk" import govukServiceNavigation %}
+{% from "govuk/components/language-navigation/macro.njk" import govukLanguageNavigation %}
 
 {% set htmlLang = getLocale() %}
+
+{% set languageNavigationHtml %}
+  {{ govukLanguageNavigation({
+    items: [
+      {
+        text: "ENG",
+        lang: "en",
+        href: "?lang=en",
+        current: getLocale() != "cy"
+      },
+      {
+        text: "CYM",
+        lang: "cy",
+        href: "?lang=cy",
+        current: getLocale() == "cy"
+      }
+    ]
+  }) }}
+{% endset %}
 
 {% if getLocale() == 'cy' %}
   {% set localeFeedbackUrl = feedbackUrlWelsh %}
@@ -21,7 +41,13 @@
   }) }}
   {{ govukServiceNavigation({
     serviceName: __('serviceName'),
-    serviceUrl: localeServiceUrl
+    serviceUrl: localeServiceUrl,
+    slots: {
+      end: {
+        html: languageNavigationHtml,
+        align: 'inline'
+      }
+    }
   }) }}
 {% endblock %}
 
