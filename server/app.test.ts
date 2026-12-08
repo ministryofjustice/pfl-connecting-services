@@ -42,6 +42,32 @@ describe('App', () => {
             expect(response.text).toContain(homepageLanguageStrings[language]);
           });
       });
+
+      it('should mark English as the current language and link to Welsh', async () => {
+        const response = await request(testAppSetup()).get(`${paths.CHILD_SAFETY}?lang=en`).expect(200);
+        const dom = new JSDOM(response.text);
+        const navigation = dom.window.document.querySelector('.govuk-language-navigation');
+        const currentLanguage = navigation?.querySelector('[aria-current="true"]');
+        const welshLink = navigation?.querySelector('a[hreflang="cy"]');
+
+        expect(currentLanguage).toHaveTextContent('ENG');
+        expect(currentLanguage?.tagName).toBe('SPAN');
+        expect(welshLink).toHaveAttribute('href', '?lang=cy');
+        expect(welshLink).toHaveTextContent('CYM');
+      });
+
+      it('should mark Welsh as the current language and link to English', async () => {
+        const response = await request(testAppSetup()).get(`${paths.CHILD_SAFETY}?lang=cy`).expect(200);
+        const dom = new JSDOM(response.text);
+        const navigation = dom.window.document.querySelector('.govuk-language-navigation');
+        const currentLanguage = navigation?.querySelector('[aria-current="true"]');
+        const englishLink = navigation?.querySelector('a[hreflang="en"]');
+
+        expect(currentLanguage).toHaveTextContent('CYM');
+        expect(currentLanguage?.tagName).toBe('SPAN');
+        expect(englishLink).toHaveAttribute('href', '?lang=en');
+        expect(englishLink).toHaveTextContent('ENG');
+      });
     });
 
     describe('when welsh is disabled', () => {

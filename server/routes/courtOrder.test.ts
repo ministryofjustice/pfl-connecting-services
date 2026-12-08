@@ -21,7 +21,9 @@ describe('Court Order', () => {
     it('should display "Why this could be right for you" section with reasons', async () => {
       const response = await request(app).get(paths.COURT_ORDER).expect(200);
       const dom = new JSDOM(response.text);
-      const list = dom.window.document.querySelector('ul');
+      const list = Array.from(dom.window.document.querySelectorAll('ul')).find((item) =>
+        item.textContent?.includes('you cannot agree, even after trying options such as'),
+      );
 
       expect(list).toHaveTextContent('you cannot agree, even after trying options such as');
       expect(list).toHaveTextContent('domestic abuse or you or the children are at risk');
