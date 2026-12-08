@@ -52,6 +52,7 @@ describe('App', () => {
 
         expect(currentLanguage).toHaveTextContent('ENG');
         expect(currentLanguage?.tagName).toBe('SPAN');
+        expect(navigation).toHaveClass('govuk-!-font-size-16');
         expect(welshLink).toHaveAttribute('href', '?lang=cy');
         expect(welshLink).toHaveTextContent('CYM');
       });
@@ -65,6 +66,7 @@ describe('App', () => {
 
         expect(currentLanguage).toHaveTextContent('CYM');
         expect(currentLanguage?.tagName).toBe('SPAN');
+        expect(navigation).toHaveClass('govuk-!-font-size-16');
         expect(englishLink).toHaveAttribute('href', '?lang=en');
         expect(englishLink).toHaveTextContent('ENG');
       });
