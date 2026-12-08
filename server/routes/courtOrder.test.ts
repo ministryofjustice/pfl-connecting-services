@@ -32,12 +32,13 @@ describe('Court Order', () => {
     it('should display order types list', async () => {
       const response = await request(app).get(paths.COURT_ORDER).expect(200);
       const dom = new JSDOM(response.text);
-      const list = dom.window.document.querySelectorAll('ul');
+      const orderTypes = Array.from(dom.window.document.querySelectorAll('ul')).find((list) =>
+        list.textContent?.includes('Child arrangements order'),
+      );
 
-      // Second list contains order types
-      expect(list[3]).toHaveTextContent('Child arrangements order');
-      expect(list[3]).toHaveTextContent('Specific issue order');
-      expect(list[3]).toHaveTextContent('Prohibited steps order');
+      expect(orderTypes).toHaveTextContent('Child arrangements order');
+      expect(orderTypes).toHaveTextContent('Specific issue order');
+      expect(orderTypes).toHaveTextContent('Prohibited steps order');
     });
 
     it('should display "Important things to consider" section', async () => {

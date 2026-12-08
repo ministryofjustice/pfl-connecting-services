@@ -108,12 +108,13 @@ describe('Parenting Plan', () => {
       expect(title).toHaveTextContent('GOV.UK');
     });
 
-    it('should not display warning text when abuse is not set', async () => {
+    it('should display warning text when answers are not set', async () => {
       const response = await request(app).get(paths.PARENTING_PLAN).expect(200);
       const dom = new JSDOM(response.text);
       const warningText = dom.window.document.querySelector('.govuk-warning-text');
 
-      expect(warningText).toBeNull();
+      expect(warningText).not.toBeNull();
+      expect(warningText).toHaveTextContent('It may not be appropriate for you to make child arrangements directly');
     });
 
     it('should display warning text when abuse is "yes"', async () => {
@@ -127,8 +128,9 @@ describe('Parenting Plan', () => {
       expect(warningText).toHaveTextContent('It may not be appropriate for you to make child arrangements directly');
     });
 
-    it('should not display warning text when abuse is "no"', async () => {
+    it('should not display warning text when both answers are "no"', async () => {
       sessionMock.domesticAbuse = 'no';
+      sessionMock.childSafety = 'no';
 
       const response = await request(app).get(paths.PARENTING_PLAN).expect(200);
       const dom = new JSDOM(response.text);

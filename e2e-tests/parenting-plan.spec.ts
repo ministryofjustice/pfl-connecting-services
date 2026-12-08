@@ -130,10 +130,14 @@ test.describe('Parenting Plan', () => {
 });
 
 test.describe('Parenting Plan, Conditional Warning messages', () => {
-  test('should not display warning text when accessed directly', async ({ page }) => {
+  test('should display warning text when accessed directly', async ({ page }) => {
     await page.goto('/parenting-plan');
 
-    await expect(page.locator('.govuk-warning-text')).not.toBeVisible();
+    await expect(page.locator('h1')).toHaveText('Explore: Making a parenting plan');
+    await expect(page.locator('.govuk-warning-text')).toBeVisible();
+    await expect(page.locator('.govuk-warning-text')).toContainText(
+      'It may not be appropriate for you to make child arrangements directly',
+    );
   });
 
   test('should display warning text on parenting plan, when user selected "Yes" for domestic abuse', async ({ page }) => {

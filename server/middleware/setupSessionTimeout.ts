@@ -10,7 +10,11 @@ import sendSessionTimeoutResponse from '../utils/sendSessionTimeoutResponse';
 const EXEMPT_PATH_PREFIXES = ['/assets', '/api/'];
 const EXEMPT_PATHS = new Set<string>([paths.SESSION_TIMED_OUT, '/health', '/create-timeout', '/create-error']);
 
-const ALWAYS_ALLOWED_PATHS = new Set<string>([paths.START, paths.CHILD_SAFETY, paths.PASSWORD]);
+const ALWAYS_ALLOWED_PATHS = new Set<string>([
+  paths.START,
+  paths.CHILD_SAFETY,
+  paths.PASSWORD,
+]);
 
 const STATIC_PAGE_PATHS = new Set<string>([
   paths.ACCESSIBILITY_STATEMENT,
@@ -20,13 +24,23 @@ const STATIC_PAGE_PATHS = new Set<string>([
   paths.TERMS_AND_CONDITIONS,
 ]);
 
+const END_OF_JOURNEY_PATHS = new Set<string>([
+  paths.COURT_ORDER,
+  paths.MEDIATION,
+  paths.NO_CONTACT,
+  paths.PARENTING_PLAN,
+  paths.THROUGH_SOMEONE_ELSE,
+]);
+
 const isExemptPath = (path: string): boolean =>
   EXEMPT_PATH_PREFIXES.some((prefix) => path.startsWith(prefix)) || EXEMPT_PATHS.has(path);
 
 const isStaticPage = (path: string): boolean => STATIC_PAGE_PATHS.has(path);
 
+const isEndOfJourneyPath = (path: string): boolean => END_OF_JOURNEY_PATHS.has(path);
+
 const isSessionProtectedPath = (path: string): boolean =>
-  !isExemptPath(path) && !ALWAYS_ALLOWED_PATHS.has(path) && !isStaticPage(path);
+  !isExemptPath(path) && !ALWAYS_ALLOWED_PATHS.has(path) && !isStaticPage(path) && !isEndOfJourneyPath(path);
 
 export const checkSessionTimeout = (request: Request, response: Response, next: NextFunction): void => {
   const path = request.path;

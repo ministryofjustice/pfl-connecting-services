@@ -98,10 +98,14 @@ test.describe('Mediation Page', () => {
 });
 
 test.describe('Mediation, Conditional Warning messages', () => {
-  test('should not display warning text when accessed directly', async ({ page }) => {
+  test('should display warning text when accessed directly', async ({ page }) => {
     await page.goto('/mediation');
 
-    await expect(page.locator('.govuk-warning-text')).not.toBeVisible();
+    await expect(page.locator('h1')).toHaveText('Explore: Mediation');
+    await expect(page.locator('.govuk-warning-text')).toBeVisible();
+    await expect(page.locator('.govuk-warning-text')).toContainText(
+      'If you or your children have experienced abuse from your ex-partner, tell the mediator.',
+    );
   });
 
   test('should display warning text on explore mediation, when user selected "Yes" for domestic abuse', async ({ page }) => {
