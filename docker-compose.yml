@@ -1,6 +1,6 @@
 services:
   cache:
-    image: redis:7.4
+    image: redis:7.4@sha256:19f8c410eb398a34e767a57c9fd37cb9fb6e8c7b34439db8e8b856d861c10669
     container_name: redis
     ports:
       - '6379:6379'
